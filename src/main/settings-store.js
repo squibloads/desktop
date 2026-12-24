@@ -130,6 +130,14 @@ class SettingsStore {
     return this.mode !== "both";
   }
 
+  /**
+   * Saves several settings in one write. The store reads the file, applies them all, checks the
+   * result against the schema and writes the file once, so a save that fails changes none of them.
+   */
+  save(values) {
+    this.store.set(values);
+  }
+
   getAll() {
     return {
       mode: this.mode,

@@ -31,7 +31,7 @@ const { LocalRuntime } = require("./local-runtime.js");
 const { redactSecrets } = require("./redact-secrets.js");
 const { shouldShowErrorPage, errorPageQuery } = require("./load-failure.js");
 const { planRecovery } = require("./recovery.js");
-const { planSettingsSave, writeSavePlan, isValidUrl, reachableSettings } = require("./settings-save.js");
+const { planSettingsSave, isValidUrl, reachableSettings } = require("./settings-save.js");
 const { shouldStopPodOnQuit, windowCloseAction } = require("./quit-policy.js");
 const { clampSettingsHeight, isValidHeight } = require("./settings-window.js");
 const { isFromAppPage } = require("./ipc-senders.js");
@@ -646,7 +646,7 @@ ipcMain.handle("turnstone:save-settings", (event, newSettings) => {
   );
   if (plan.error) return { error: plan.error };
 
-  writeSavePlan(settings, plan.apply);
+  settings.save(plan.apply);
 
   if (plan.modeChanged) {
     // Mode change requires full window rebuild

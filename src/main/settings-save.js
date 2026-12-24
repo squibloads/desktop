@@ -86,19 +86,6 @@ function planSettingsSave(current, incoming) {
 }
 
 /**
- * Writes a planned save to the store. The mode is written last: if an earlier
- * write throws, the stored mode is still the old one, so the window and the
- * notifications built from it still match what is saved.
- */
-function writeSavePlan(store, apply) {
-  if (apply.quitBehavior !== undefined) store.quitBehavior = apply.quitBehavior;
-  if (apply.closeBehavior !== undefined) store.closeBehavior = apply.closeBehavior;
-  if (apply.serverUrl !== undefined) store.serverUrl = apply.serverUrl;
-  if (apply.consoleUrl !== undefined) store.consoleUrl = apply.consoleUrl;
-  store.mode = apply.mode;
-}
-
-/**
  * Settings as the health poller and the notification poll may read them. A stored address
  * the rule refuses reads as absent, so it is never polled or connected to. The getters read
  * the store each time, so a later change is seen without rebuilding this object.
@@ -132,4 +119,4 @@ function reachableSettings(readStore) {
   };
 }
 
-module.exports = { planSettingsSave, isValidUrl, writeSavePlan, reachableSettings };
+module.exports = { planSettingsSave, isValidUrl, reachableSettings };
