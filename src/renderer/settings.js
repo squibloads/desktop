@@ -161,9 +161,12 @@ saveBtn.addEventListener("click", async () => {
       return;
     }
     window.close();
-  } catch {
+  } catch (e) {
     saveBtn.disabled = false;
     saveBtn.textContent = "Save";
+    const err = document.getElementById("save-error");
+    err.textContent = "Could not save settings: " + e.message;
+    err.classList.add("visible");
   }
 });
 

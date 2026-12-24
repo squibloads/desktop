@@ -321,10 +321,9 @@ describe("validation", () => {
     expect(page.closeCalls()).toBe(0);
   });
 
-  // Failure: a save that fails over IPC leaves Save disabled, so the user cannot retry.
-  // No message is shown for this case today: the catch only re-enables Save, so the user
-  // gets no reason. The last assertion pins that. A message added later changes it, on purpose.
-  it("re-enables Save when the save call itself throws", async () => {
+  // Failure: a save that fails over IPC leaves Save disabled, so the user cannot retry,
+  // or gives no reason, so a save that changed nothing looks like a dialog that hangs.
+  it("shows why and re-enables Save when the save call itself throws", async () => {
     const page = await openSettings({ mode: "server" });
     page.api.saveSettings.mockRejectedValueOnce(new Error("ipc gone"));
 
@@ -335,7 +334,8 @@ describe("validation", () => {
     });
     expect(page.document.getElementById("btn-save").textContent).toBe("Save");
     expect(page.closeCalls()).toBe(0);
-    expect(page.document.getElementById("save-error").classList.contains("visible")).toBe(false);
+    expect(page.document.getElementById("save-error").classList.contains("visible")).toBe(true);
+    expect(page.document.getElementById("save-error").textContent).toBe("Could not save settings: ipc gone");
   });
 
   // Failure: a successful save leaves the dialog open, so the user does not see the change take effect.
