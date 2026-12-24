@@ -233,6 +233,27 @@ describe("SettingsStore closeBehavior", () => {
   });
 });
 
+describe("SettingsStore save", () => {
+  // Failure: the fields are written one after another, so a write that throws leaves a new address under the old mode.
+  it("hands every field to the store in one write", () => {
+    const set = vi.fn();
+    const values = { mode: "server", serverUrl: "https://server.example.com", quitBehavior: "keep", closeBehavior: "quit" };
+    new SettingsStore({ get: () => undefined, set }).save(values);
+    expect(set.mock.calls).toEqual([[values]]);
+  });
+
+  // Failure: a failed write is swallowed, so the window is rebuilt from settings that were never saved.
+  it("lets a failed write through to the caller", () => {
+    const s = new SettingsStore({
+      get: () => undefined,
+      set: () => {
+        throw new Error("disk full");
+      },
+    });
+    expect(() => s.save({ mode: "console" })).toThrow("disk full");
+  });
+});
+
 describe("SettingsStore trayHintShown", () => {
   // Failure: the one-time notice is shown on every close, or never, because the flag does not round-trip.
   it("reads and writes the flag", () => {

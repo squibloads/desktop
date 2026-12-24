@@ -146,8 +146,8 @@ const shapes = [
   ["layout active tab", "    activeTab,"],
   // Failure: switching on the requested tab instead of the planned one.
   ["tab switch plan", 'if (plan.tab === "server")'],
-  // Failure: the mode is written before the URLs, so a URL write that throws leaves a mode switch with no rebuild.
-  ["save write order", "writeSavePlan(settings, plan.apply);"],
+  // Failure: the fields are written one after another, so a write that throws leaves a save half made and no rebuild.
+  ["save in one write", "settings.save(plan.apply);"],
   // Failure: a URL change in the same mode leaves the connection on the old settings.
   ["notification restart", "if (plan.restartNotifications) notificationLifecycle.apply(reachable);"],
   // Failure: quitting leaves a notification connection open.
