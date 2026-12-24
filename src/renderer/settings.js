@@ -164,8 +164,11 @@ saveBtn.addEventListener("click", async () => {
   } catch (e) {
     saveBtn.disabled = false;
     saveBtn.textContent = "Save";
+    // Main stores the settings first and applies them after, so they may be saved already.
     const err = document.getElementById("save-error");
-    err.textContent = "Could not save settings: " + e.message;
+    err.textContent =
+      "Something went wrong. Reopen this dialog to see what was saved: " +
+      e.message;
     err.classList.add("visible");
   }
 });
